@@ -42,8 +42,8 @@ class PostController extends Controller
             })
             ->when($validated['search'] ?? null, function ($query, $searchTerm) {
                 $query->where(function ($subQuery) use ($searchTerm) {
-                    $subQuery->where('title', 'like', '%'.$searchTerm.'%')
-                        ->orWhere('body', 'like', '%'.$searchTerm.'%');
+                    $subQuery->where('title', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('body', 'like', '%' . $searchTerm . '%');
                 });
             })
             ->where(function ($query) use ($currentUser) {
