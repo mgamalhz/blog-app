@@ -9,6 +9,7 @@ use App\Http\Resources\PostResource;
 use App\Models\Post;
 use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -29,6 +30,7 @@ class PostController extends Controller
         $sortColumn = $validated['sort'] ?? 'created_at';
         $sortDirection = $validated['direction'] ?? 'desc';
 
+        $currentUser = $request->user('sanctum');
         $posts = Post::query()
             ->with(['category', 'author'])
             ->withCount('comments')
@@ -40,13 +42,15 @@ class PostController extends Controller
             })
             ->when($validated['search'] ?? null, function ($query, $searchTerm) {
                 $query->where(function ($subQuery) use ($searchTerm) {
-                    $subQuery->where('title', 'like', '%'.$searchTerm.'%')
-                        ->orWhere('body', 'like', '%'.$searchTerm.'%');
+                    $subQuery->where('title', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('body', 'like', '%' . $searchTerm . '%');
                 });
             })
-            ->where(function ($query) {
-                $query->published()
-                    ->orWhere('author_id', Auth::id());
+            ->where(function ($query) use ($currentUser) {
+                $query->published();
+                if ($currentUser) {
+                    $query->orWhere('author_id', $currentUser->id);
+                }
             })
             ->orderBy($sortColumn, $sortDirection)
             ->paginate(15)
@@ -55,9 +59,10 @@ class PostController extends Controller
         return PostResource::collection($posts);
     }
 
-    public function show(Post $post): PostResource
+    public function show(Request $request, Post $post): PostResource
     {
-        if (is_null($post->published_at) && $post->author_id !== Auth::id()) {
+        $currentUser = $request->user('sanctum');
+        if (is_null($post->published_at) && ($currentUser?->id !== $post->author_id)) {
             abort(404);
         }
         $post->load(['category', 'author']);
