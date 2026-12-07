@@ -49,4 +49,35 @@ class IndexPostRequest extends FormRequest
             ],
         ];
     }
+
+    /**
+     * Document query parameters for Scribe.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function queryParameters(): array
+    {
+        return [
+            'search' => [
+                'description' => 'Filter posts by keyword in title or body.',
+                'example' => 'Laravel',
+            ],
+            'category_id' => [
+                'description' => 'Filter posts by category ID.',
+                'example' => 1,
+            ],
+            'author_id' => [
+                'description' => 'Filter posts by author ID.',
+                'example' => 1,
+            ],
+            'sort' => [
+                'description' => 'Field to sort results by (`created_at` or `title`).',
+                'example' => 'created_at',
+            ],
+            'direction' => [
+                'description' => 'Sort order direction (`asc` or `desc`).',
+                'example' => 'desc',
+            ],
+        ];
+    }
 }

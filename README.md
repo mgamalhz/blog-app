@@ -52,3 +52,12 @@ curl -X POST http://127.0.0/api/posts
   -H "Content-Type: application/json",
   -d '{"title": "My First Post", "body": "Post content here", "category_id": 1}
 ```
+
+## API Documentation
+
+Interactive API documentation and the OpenAPI specification are generated automatically via Scribe:
+
+- **Interactive Docs (when server is running):** `http://localhost:8000/docs`
+- **Static HTML Page in Repo:** [`public/docs/index.html`](public/docs/index.html)
+- **OpenAPI 3.0 Spec:** [`public/docs/openapi.yaml`](public/docs/openapi.yaml)
+- **Regenerate Docs:** Run `composer docs` (or `php artisan scribe:generate`) after modifying routes, requests, or resources.
