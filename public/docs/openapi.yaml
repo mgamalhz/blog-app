@@ -1,0 +1,1128 @@
+openapi: 3.0.3
+info:
+  title: 'Laravel API Documentation'
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost'
+tags:
+  -
+    name: Authentication
+    description: "\nEndpoints for registering new users and obtaining API access tokens."
+  -
+    name: Endpoints
+    description: ''
+  -
+    name: Posts
+    description: "\nEndpoints for listing, creating, updating, and deleting blog posts."
+paths:
+  /api/register:
+    post:
+      summary: 'Register a new user'
+      operationId: registerANewUser
+      description: 'Creates a new user account and returns a Sanctum Bearer token.'
+      parameters: []
+      responses:
+        201:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Successfully Registered'
+                  user:
+                    id: 1
+                    name: Ahmed
+                    email: ahmed@example.com
+                  token: 1|2xSLLexwJNix7nrsrmWNuPu3ODNRrOneZRZnFqGMbbd48540
+                properties:
+                  message:
+                    type: string
+                    example: 'Successfully Registered'
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: Ahmed
+                      email:
+                        type: string
+                        example: ahmed@example.com
+                  token:
+                    type: string
+                    example: 1|2xSLLexwJNix7nrsrmWNuPu3ODNRrOneZRZnFqGMbbd48540
+        422:
+          description: 'Validation Error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The email has already been taken.'
+                  errors:
+                    email:
+                      - 'The email has already been taken.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The email has already been taken.'
+                  errors:
+                    type: object
+                    properties:
+                      email:
+                        type: array
+                        example:
+                          - 'The email has already been taken.'
+                        items:
+                          type: string
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: vmqeopfuudtdsufvyvddq
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                  example: kunde.eloisa@example.com
+                password:
+                  type: string
+                  description: ''
+                  example: 'O[2UZ5ij-e/dl4m{o,'
+              required:
+                - name
+                - email
+                - password
+      security: []
+  /api/login:
+    post:
+      summary: 'Login user'
+      operationId: loginUser
+      description: 'Authenticates an existing user and issues a new Sanctum Bearer token.'
+      parameters: []
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Login Successful.'
+                  user:
+                    id: 1
+                    name: Ahmed
+                    email: ahmed@example.com
+                  token: 2|xYzAbCdEfGhIjKlMnOpQrStUvWx123456
+                properties:
+                  message:
+                    type: string
+                    example: 'Login Successful.'
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: Ahmed
+                      email:
+                        type: string
+                        example: ahmed@example.com
+                  token:
+                    type: string
+                    example: 2|xYzAbCdEfGhIjKlMnOpQrStUvWx123456
+        401:
+          description: 'Invalid Credentials'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Invalid email or password.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Invalid email or password.'
+        422:
+          description: 'Validation Error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The email field is required.'
+                  errors:
+                    email:
+                      - 'The email field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The email field is required.'
+                  errors:
+                    type: object
+                    properties:
+                      email:
+                        type: array
+                        example:
+                          - 'The email field is required.'
+                        items:
+                          type: string
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: qkunze@example.com
+                password:
+                  type: string
+                  description: ''
+                  example: 'O[2UZ5ij-e/dl4m{o,'
+              required:
+                - email
+                - password
+      security: []
+  '/api/posts/{post_id}/comments':
+    get:
+      summary: ''
+      operationId: getApiPostsPost_idComments
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: ''
+      operationId: postApiPostsPost_idComments
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                body:
+                  type: string
+                  description: 'Must be at least 3 characters.'
+                  example: vmqeopfuudtdsufvyvddqamniihfqcoynlazghdtqtqxbajwbpilpmufinllwloauydlsmsjur
+              required:
+                - body
+      security: []
+    parameters:
+      -
+        in: path
+        name: post_id
+        description: 'The ID of the post.'
+        example: 2
+        required: true
+        schema:
+          type: integer
+  /api/categories:
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: vmqeopfuudtdsufvyvddq
+              required:
+                - name
+      security: []
+  '/api/categories/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - Endpoints
+      security: []
+    put:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: vmqeopfuudtdsufvyvddq
+              required:
+                - name
+      security: []
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the category.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/tags:
+    get:
+      summary: ''
+      operationId: getApiTags
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: ''
+      operationId: postApiTags
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+  /api/user:
+    get:
+      summary: ''
+      operationId: getApiUser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Unauthenticated. Please log in.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in.'
+      tags:
+        - Endpoints
+      security: []
+  '/api/comments/{comment_id}':
+    delete:
+      summary: ''
+      operationId: deleteApiCommentsComment_id
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: comment_id
+        description: 'The ID of the comment.'
+        example: 17
+        required: true
+        schema:
+          type: integer
+  '/api/posts/{post_id}/tags':
+    put:
+      summary: ''
+      operationId: putApiPostsPost_idTags
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tags:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 17
+                  items:
+                    type: integer
+              required:
+                - tags
+      security: []
+    parameters:
+      -
+        in: path
+        name: post_id
+        description: 'The ID of the post.'
+        example: 2
+        required: true
+        schema:
+          type: integer
+  /api/posts/trashed:
+    get:
+      summary: ''
+      operationId: getApiPostsTrashed
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Unauthenticated. Please log in.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in.'
+      tags:
+        - Posts
+      security: []
+  /api/posts:
+    get:
+      summary: 'List posts'
+      operationId: listPosts
+      description: "Returns a paginated list of published posts (plus drafts belonging to the authenticated author).\nSupports filtering by 'search', 'category_id', and 'author_id', as well as sorting."
+      parameters:
+        -
+          in: query
+          name: category_id
+          description: 'Filter posts by category ID. Must match an existing stored value.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filter posts by category ID. Must match an existing stored value.'
+            example: 1
+            nullable: true
+        -
+          in: query
+          name: author_id
+          description: 'Filter posts by author ID. Must match an existing stored value.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Filter posts by author ID. Must match an existing stored value.'
+            example: 1
+            nullable: true
+        -
+          in: query
+          name: search
+          description: 'Filter posts by keyword in title or body. Must not be greater than 100 characters.'
+          example: Laravel
+          required: false
+          schema:
+            type: string
+            description: 'Filter posts by keyword in title or body. Must not be greater than 100 characters.'
+            example: Laravel
+            nullable: true
+        -
+          in: query
+          name: sort
+          description: 'Field to sort results by (`created_at` or `title`).'
+          example: created_at
+          required: false
+          schema:
+            type: string
+            description: 'Field to sort results by (`created_at` or `title`).'
+            example: created_at
+            enum:
+              - created_at
+              - title
+            nullable: true
+        -
+          in: query
+          name: direction
+          description: 'Sort order direction (`asc` or `desc`).'
+          example: desc
+          required: false
+          schema:
+            type: string
+            description: 'Sort order direction (`asc` or `desc`).'
+            example: desc
+            enum:
+              - asc
+              - desc
+            nullable: true
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      title: 'Getting Started with Laravel'
+                      body: 'Detailed content of the post...'
+                      published: true
+                      published_at: '2026-12-07T01:00:00.000000Z'
+                      created_at: '2026-12-07T01:00:00.000000Z'
+                      author:
+                        id: 1
+                        name: Ahmed
+                      category:
+                        id: 1
+                        name: Backend
+                  links:
+                    first: 'http://localhost:8000/api/posts?page=1'
+                    last: 'http://localhost:8000/api/posts?page=1'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    from: 1
+                    last_page: 1
+                    per_page: 15
+                    to: 1
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        title: 'Getting Started with Laravel'
+                        body: 'Detailed content of the post...'
+                        published: true
+                        published_at: '2026-12-07T01:00:00.000000Z'
+                        created_at: '2026-12-07T01:00:00.000000Z'
+                        author:
+                          id: 1
+                          name: Ahmed
+                        category:
+                          id: 1
+                          name: Backend
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        title:
+                          type: string
+                          example: 'Getting Started with Laravel'
+                        body:
+                          type: string
+                          example: 'Detailed content of the post...'
+                        published:
+                          type: boolean
+                          example: true
+                        published_at:
+                          type: string
+                          example: '2026-12-07T01:00:00.000000Z'
+                        created_at:
+                          type: string
+                          example: '2026-12-07T01:00:00.000000Z'
+                        author:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: Ahmed
+                        category:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: Backend
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost:8000/api/posts?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost:8000/api/posts?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      from:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 15
+                      to:
+                        type: integer
+                        example: 1
+                      total:
+                        type: integer
+                        example: 1
+        422:
+          description: 'Invalid Query Parameter'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The selected direction is invalid.'
+                  errors:
+                    direction:
+                      - 'The selected direction is invalid.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The selected direction is invalid.'
+                  errors:
+                    type: object
+                    properties:
+                      direction:
+                        type: array
+                        example:
+                          - 'The selected direction is invalid.'
+                        items:
+                          type: string
+      tags:
+        - Posts
+      security: []
+    post:
+      summary: 'Create a post'
+      operationId: createAPost
+      description: 'Creates a new blog post owned by the authenticated user.'
+      parameters: []
+      responses:
+        201:
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 2
+                    title: 'New API Post'
+                    body: 'Body content of the newly created post.'
+                    published: false
+                    published_at: null
+                    created_at: '2026-12-07T01:30:00.000000Z'
+                    author:
+                      id: 1
+                      name: Ahmed
+                    category:
+                      id: 1
+                      name: Backend
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 2
+                      title:
+                        type: string
+                        example: 'New API Post'
+                      body:
+                        type: string
+                        example: 'Body content of the newly created post.'
+                      published:
+                        type: boolean
+                        example: false
+                      published_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-12-07T01:30:00.000000Z'
+                      author:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: Ahmed
+                      category:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: Backend
+        401:
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Unauthenticated. Please log in.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in.'
+        422:
+          description: 'Validation Error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The title field is required.'
+                  errors:
+                    title:
+                      - 'The title field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The title field is required.'
+                  errors:
+                    type: object
+                    properties:
+                      title:
+                        type: array
+                        example:
+                          - 'The title field is required.'
+                        items:
+                          type: string
+      tags:
+        - Posts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Must be at least 3 characters. Must not be greater than 255 characters.'
+                  example: vmqeopfuudtdsufvyvddq
+                body:
+                  type: string
+                  description: ''
+                  example: consequatur
+                category_id:
+                  type: string
+                  description: 'Must match an existing stored value.'
+                  example: consequatur
+              required:
+                - title
+                - body
+                - category_id
+  '/api/posts/{id}':
+    get:
+      summary: ''
+      operationId: getApiPostsId
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Server Error'
+                properties:
+                  message:
+                    type: string
+                    example: 'Server Error'
+      tags:
+        - Posts
+      security: []
+    put:
+      summary: 'Update a post'
+      operationId: updateAPost
+      description: "Updates an existing post. Only the post's author is authorized to update it."
+      parameters: []
+      responses:
+        200:
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    title: 'Updated Post Title'
+                    body: 'Updated post content.'
+                    published: true
+                    published_at: '2026-12-07T01:00:00.000000Z'
+                    created_at: '2026-12-07T01:00:00.000000Z'
+                    author:
+                      id: 1
+                      name: Ahmed
+                    category:
+                      id: 1
+                      name: Backend
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      title:
+                        type: string
+                        example: 'Updated Post Title'
+                      body:
+                        type: string
+                        example: 'Updated post content.'
+                      published:
+                        type: boolean
+                        example: true
+                      published_at:
+                        type: string
+                        example: '2026-12-07T01:00:00.000000Z'
+                      created_at:
+                        type: string
+                        example: '2026-12-07T01:00:00.000000Z'
+                      author:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: Ahmed
+                      category:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: Backend
+        401:
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Unauthenticated. Please log in.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in.'
+        403:
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'You are not authorized to perform this action.'
+                properties:
+                  message:
+                    type: string
+                    example: 'You are not authorized to perform this action.'
+        404:
+          description: 'Not Found'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The requested resource was not found.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The requested resource was not found.'
+        422:
+          description: 'Validation Error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The title field must be a string.'
+                  errors:
+                    title:
+                      - 'The title field must be a string.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The title field must be a string.'
+                  errors:
+                    type: object
+                    properties:
+                      title:
+                        type: array
+                        example:
+                          - 'The title field must be a string.'
+                        items:
+                          type: string
+      tags:
+        - Posts
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Must be at least 3 characters. Must not be greater than 255 characters.'
+                  example: vmqeopfuudtdsufvyvddq
+                body:
+                  type: string
+                  description: ''
+                  example: consequatur
+                category_id:
+                  type: string
+                  description: 'Must match an existing stored value.'
+                  example: null
+    delete:
+      summary: 'Delete a post'
+      operationId: deleteAPost
+      description: "Soft-deletes a post. Only the post's author is authorized to delete it."
+      parameters: []
+      responses:
+        204:
+          description: Deleted
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: ''
+        401:
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Unauthenticated. Please log in.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in.'
+        403:
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'You are not authorized to perform this action.'
+                properties:
+                  message:
+                    type: string
+                    example: 'You are not authorized to perform this action.'
+        404:
+          description: 'Not Found'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The requested resource was not found.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The requested resource was not found.'
+      tags:
+        - Posts
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the post.'
+        example: 2
+        required: true
+        schema:
+          type: integer
+  '/api/posts/{post_id}/restore':
+    post:
+      summary: ''
+      operationId: postApiPostsPost_idRestore
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Posts
+      security: []
+    parameters:
+      -
+        in: path
+        name: post_id
+        description: 'The ID of the post.'
+        example: 2
+        required: true
+        schema:
+          type: integer
+  '/api/posts/{post_id}/publish':
+    post:
+      summary: ''
+      operationId: postApiPostsPost_idPublish
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Posts
+      security: []
+    parameters:
+      -
+        in: path
+        name: post_id
+        description: 'The ID of the post.'
+        example: 2
+        required: true
+        schema:
+          type: integer
+  '/api/posts/{post_id}/unpublish':
+    post:
+      summary: ''
+      operationId: postApiPostsPost_idUnpublish
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Posts
+      security: []
+    parameters:
+      -
+        in: path
+        name: post_id
+        description: 'The ID of the post.'
+        example: 2
+        required: true
+        schema:
+          type: integer

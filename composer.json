@@ -13,6 +13,7 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
+        "knuckleswtf/scribe": "^5.11",
         "larastan/larastan": "*",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
@@ -68,8 +69,9 @@
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ],
-          "format": "pint",
-        "lint": "pint --test"
+        "format": "pint",
+        "lint": "pint --test",
+        "docs": "@php artisan scribe:generate"
     },
     "extra": {
         "laravel": {
