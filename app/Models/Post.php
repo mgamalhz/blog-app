@@ -15,7 +15,23 @@ class Post extends Model
     use HasFactory;
     use SoftDeletes;
 
-    protected $fillable = ['title', 'body', 'published', 'author_id', 'category_id'];
+    protected $fillable = ['title', 'body', 'published', 'status', 'author_id', 'category_id'];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Post $post): void {
+            if ($post->isDirty('status') && ! $post->isDirty('published')) {
+                $post->published = $post->status === 'published';
+
+                return;
+            }
+
+            if ($post->isDirty('published') || $post->isDirty('published_at') || is_null($post->status)) {
+                $isPublished = (bool) $post->published || ! is_null($post->published_at);
+                $post->status = $isPublished ? 'published' : 'draft';
+            }
+        });
+    }
 
     public function category(): BelongsTo
     {
