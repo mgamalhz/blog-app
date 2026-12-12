@@ -16,7 +16,7 @@ class CommentController extends Controller
 
     public function index(Post $post): AnonymousResourceCollection
     {
-        $comments = $post->comments()->with('author')->paginate(10);
+        $comments = $post->comments()->with('author:id,name')->latest()->paginate(10);
 
         return CommentResource::collection($comments);
     }
