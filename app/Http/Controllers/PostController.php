@@ -32,8 +32,7 @@ class PostController extends Controller
 
         $currentUser = $request->user('sanctum');
         $posts = Post::query()
-            ->with(['category', 'author'])
-            ->withCount('comments')
+            ->with(['category:id,name,created_at', 'author:id,name'])
             ->when($validated['category_id'] ?? null, function ($query, $categoryId) {
                 return $query->where('category_id', $categoryId);
             })
@@ -42,8 +41,8 @@ class PostController extends Controller
             })
             ->when($validated['search'] ?? null, function ($query, $searchTerm) {
                 $query->where(function ($subQuery) use ($searchTerm) {
-                    $subQuery->where('title', 'like', '%' . $searchTerm . '%')
-                        ->orWhere('body', 'like', '%' . $searchTerm . '%');
+                    $subQuery->where('title', 'like', '%'.$searchTerm.'%')
+                        ->orWhere('body', 'like', '%'.$searchTerm.'%');
                 });
             })
             ->where(function ($query) use ($currentUser) {
@@ -126,7 +125,7 @@ class PostController extends Controller
     {
         $posts = Post::onlyTrashed()
             ->where('author_id', Auth::id())
-            ->with(['category', 'author'])
+            ->with(['category:id,name,created_at', 'author:id,name'])
             ->paginate(15);
 
         return PostResource::collection($posts);
